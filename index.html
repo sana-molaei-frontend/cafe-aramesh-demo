@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کافه آرامش | تجربه‌ای متفاوت از قهوه</title>
+<meta name="description" content="کافه آرامش - طعم واقعی قهوه در فضایی گرم و دنج. رزرو میز آنلاین.">
+<!-- CSS (Tailwind کامپایل شده) -->
+<link rel="stylesheet" href="css/style.css">
+<!-- JS کتابخانه‌ها (محلی) -->
+<script defer src="js/alpine.min.js"></script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+</head>
+<body x-data="{ dark: false, mobile: false, lightbox: null, showReserve: false }"
+      :class="{ 'dark': dark }">
+<!-- ============ NAV ============ -->
+<header class="fixed top-0 inset-x-0 z-50 glass border-b border-coffee-200/40 dark:border-coffee-700/40">
+  <nav class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+    <a href="#" class="text-2xl font-extrabold text-coffee-700 dark:text-coffee-300">
+      ☕ کافه <span class="text-coffee-400"> آرامش</span>
+    </a>
+    <ul class="hidden md:flex gap-8 font-semibold text-sm">
+      <li><a href="#home" class="hover:text-coffee-500 transition">خانه</a></li>
+      <li><a href="#menu" class="hover:text-coffee-500 transition">منو</a></li>
+      <li><a href="#about" class="hover:text-coffee-500 transition">درباره</a></li>
+      <li><a href="#gallery" class="hover:text-coffee-500 transition">گالری</a></li>
+      <li><a href="#contact" class="hover:text-coffee-500 transition">تماس</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <button @click="dark = !dark"
+              class="w-10 h-10 rounded-full bg-coffee-200 dark:bg-coffee-700 flex items-center justify-center hover:scale-110 transition">
+        <span x-show="!dark">🌙</span>
+        <span x-show="dark">☀️</span>
+      </button>
+      <button @click="showReserve = true"
+              class="hidden md:block bg-coffee-500 hover:bg-coffee-600 text-white px-6 py-2.5 rounded-full font-bold text-sm transition shadow-glow">
+        رزرو میز
+      </button>
+      <button @click="mobile = !mobile" class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5">
+        <span class="w-6 h-0.5 bg-current transition" :class="mobile && 'rotate-45 translate-y-2'"></span>
+        <span class="w-6 h-0.5 bg-current transition" :class="mobile && 'opacity-0'"></span>
+        <span class="w-6 h-0.5 bg-current transition" :class="mobile && '-rotate-45 -translate-y-2'"></span>
+      </button>
+    </div>
+  </nav>
+  <div x-show="mobile" x-transition class="md:hidden px-6 pb-6 space-y-3">
+    <a href="#home" @click="mobile=false" class="block py-2 font-semibold">خانه</a>
+    <a href="#menu" @click="mobile=false" class="block py-2 font-semibold">منو</a>
+    <a href="#about" @click="mobile=false" class="block py-2 font-semibold">درباره</a>
+    <a href="#gallery" @click="mobile=false" class="block py-2 font-semibold">گالری</a>
+    <a href="#contact" @click="mobile=false" class="block py-2 font-semibold">تماس</a>
+    <button @click="showReserve = true; mobile=false"
+            class="w-full bg-coffee-500 text-white py-3 rounded-full font-bold mt-3">رزرو میز</button>
+  </div>
+</header>
+<!-- ============ HERO ============ -->
+<section id="home" class="relative h-screen min-h-[640px] flex items-center justify-center overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="images/hero.jpg" alt="cafe"
+         class="w-full h-full object-cover scale-110" id="heroImg">
+    <div class="absolute inset-0 bg-gradient-to-b from-coffee-900/80 via-coffee-900/60 to-coffee-900/95"></div>
+  </div>
+  <div class="relative z-10 text-center px-6 max-w-4xl text-white">
+    <span id="heroBadge" class="inline-block bg-coffee-400/90 text-coffee-900 px-5 py-1.5 rounded-full text-sm font-bold mb-6">
+      ✦ از سال ۱۳۹۵ در کنار شما
+    </span>
+    <h1 id="heroTitle" class="text-4xl md:text-7xl font-extrabold leading-tight mb-6">
+      لحظه‌ای آرام با<br>
+      <span class="text-coffee-300">طعم واقعی قهوه</span>
+    </h1>
+    <p id="heroSub" class="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto">
+      هر فنجان قهوه در کافه آرامش، داستانی از عشق، کیفیت و آرامش است.
+    </p>
+    <div id="heroBtns" class="flex gap-4 justify-center flex-wrap">
+      <a href="#menu" class="btn-primary">مشاهده منو</a>
+      <button @click="showReserve = true" class="btn-outline">رزرو میز</button>
+    </div>
+  </div>
+  <a href="#menu" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/70 hover:text-white">
+    <svg class="w-8 h-8 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+    </svg>
+  </a>
+</section>
+<!-- ============ STATS ============ -->
+<section class="py-16 bg-coffee-100 dark:bg-coffee-800">
+  <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 px-6 text-center">
+    <div class="reveal">
+      <div class="text-4xl md:text-5xl font-extrabold text-coffee-500" data-counter="8">0</div>
+      <p class="text-sm mt-2 opacity-70">سال تجربه</p>
+    </div>
+    <div class="reveal">
+      <div class="text-4xl md:text-5xl font-extrabold text-coffee-500" data-counter="25">0</div>
+      <p class="text-sm mt-2 opacity-70">نوع نوشیدنی</p>
+    </div>
+    <div class="reveal">
+      <div class="text-4xl md:text-5xl font-extrabold text-coffee-500" data-counter="12000">0</div>
+      <p class="text-sm mt-2 opacity-70">مشتری راضی</p>
+    </div>
+    <div class="reveal">
+      <div class="text-4xl md:text-5xl font-extrabold text-coffee-500" data-counter="4.9">0</div>
+      <p class="text-sm mt-2 opacity-70">امتیاز کاربران</p>
+    </div>
+  </div>
+</section>
+<!-- ============ MENU ============ -->
+<section id="menu" class="py-24 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <span class="section-label">— منوی ما —</span>
+      <h2 class="section-title">قهوه‌های منتخب</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reveal group bg-white dark:bg-coffee-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2">
+        <div class="relative h-56 overflow-hidden">
+          <img src="images/espresso.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="اسپرسو">
+          <span class="absolute top-4 right-4 bg-coffee-500 text-white px-3 py-1 rounded-full text-xs font-bold">پرفروش</span>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">اسپرسو</h3>
+          <p class="text-sm opacity-70 mb-4">دانه‌های عربیکا با رست متوسط</p>
+          <div class="flex items-center justify-between">
+            <span class="text-coffee-500 font-extrabold text-lg">۸۵,۰۰۰</span>
+            <button class="w-10 h-10 rounded-full bg-coffee-500 text-white hover:bg-coffee-600 transition flex items-center justify-center">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="reveal group bg-white dark:bg-coffee-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2">
+        <div class="relative h-56 overflow-hidden">
+          <img src="images/cappuccino.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="کاپوچینو">
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">کاپوچینو</h3>
+          <p class="text-sm opacity-70 mb-4">کف شیر مخملی و طعم لطیف</p>
+          <div class="flex items-center justify-between">
+            <span class="text-coffee-500 font-extrabold text-lg">۱۱۰,۰۰۰</span>
+            <button class="w-10 h-10 rounded-full bg-coffee-500 text-white hover:bg-coffee-600 transition flex items-center justify-center">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="reveal group bg-white dark:bg-coffee-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2">
+        <div class="relative h-56 overflow-hidden">
+          <img src="images/latte.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="لاته">
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">لاته</h3>
+          <p class="text-sm opacity-70 mb-4">ترکیب دلپذیر قهوه و شیر</p>
+          <div class="flex items-center justify-between">
+            <span class="text-coffee-500 font-extrabold text-lg">۱۲۰,۰۰۰</span>
+            <button class="w-10 h-10 rounded-full bg-coffee-500 text-white hover:bg-coffee-600 transition flex items-center justify-center">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="reveal group bg-white dark:bg-coffee-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2">
+        <div class="relative h-56 overflow-hidden">
+          <img src="images/mocha.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="موکا">
+          <span class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold">جدید</span>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">موکا</h3>
+          <p class="text-sm opacity-70 mb-4">قهوه و شکلات تلخ</p>
+          <div class="flex items-center justify-between">
+            <span class="text-coffee-500 font-extrabold text-lg">۱۳۰,۰۰۰</span>
+            <button class="w-10 h-10 rounded-full bg-coffee-500 text-white hover:bg-coffee-600 transition flex items-center justify-center">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ ABOUT ============ -->
+<section id="about" class="py-24 px-6 bg-white dark:bg-coffee-800">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+    <div class="reveal">
+      <span class="section-label">— داستان ما —</span>
+      <h2 class="text-4xl font-extrabold mt-3 mb-6">درباره کافه آرامش</h2>
+      <p class="opacity-80 leading-relaxed mb-4">
+        ما از سال ۱۳۹۵ با عشق به قهوه فعالیت خود را آغاز کردیم. هدف ما ایجاد فضایی آرام و دلپذیر برای شماست تا لحظاتی خوش را در کنار یک فنجان قهوه‌ی باکیفیت تجربه کنید.
+      </p>
+      <p class="opacity-80 leading-relaxed mb-8">
+        دانه‌های قهوه‌ی ما از بهترین مزارع جهان (اتیوپی، کلمبیا، برزیل) انتخاب و به صورت تازه رست می‌شوند.
+      </p>
+      <div class="flex gap-3 flex-wrap">
+        <span class="px-4 py-2 bg-coffee-100 dark:bg-coffee-700 rounded-full text-sm font-bold">☕ رست تازه</span>
+        <span class="px-4 py-2 bg-coffee-100 dark:bg-coffee-700 rounded-full text-sm font-bold">🌱 ارگانیک</span>
+        <span class="px-4 py-2 bg-coffee-100 dark:bg-coffee-700 rounded-full text-sm font-bold">🏆 برنده جایزه</span>
+      </div>
+    </div>
+    <div class="reveal relative">
+      <img src="images/about.jpg" class="rounded-3xl shadow-2xl" alt="کافه">
+      <div class="absolute -bottom-6 -left-6 bg-coffee-500 text-white p-6 rounded-2xl shadow-xl hidden md:block">
+        <div class="text-3xl font-extrabold">۸+</div>
+        <div class="text-sm opacity-90">سال تجربه</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ GALLERY ============ -->
+<section id="gallery" class="py-24 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <span class="section-label">— گالری —</span>
+      <h2 class="section-title">فضای کافه</h2>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="reveal col-span-2 row-span-2 relative group cursor-pointer overflow-hidden rounded-2xl"
+           @click="lightbox='images/gallery-1.jpg'">
+        <img src="images/gallery-1.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="">
+      </div>
+      <div class="reveal relative group cursor-pointer overflow-hidden rounded-2xl h-52"
+           @click="lightbox='images/gallery-2.jpg'">
+        <img src="images/gallery-2.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="">
+      </div>
+      <div class="reveal relative group cursor-pointer overflow-hidden rounded-2xl h-52"
+           @click="lightbox='images/gallery-3.jpg'">
+        <img src="images/gallery-3.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="">
+      </div>
+      <div class="reveal relative group cursor-pointer overflow-hidden rounded-2xl h-52"
+           @click="lightbox='images/gallery-4.jpg'">
+        <img src="images/gallery-4.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="">
+      </div>
+      <div class="reveal relative group cursor-pointer overflow-hidden rounded-2xl h-52"
+           @click="lightbox='images/gallery-5.jpg'">
+        <img src="images/gallery-5.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ CTA ============ -->
+<section class="py-24 px-6 bg-gradient-to-br from-coffee-700 to-coffee-900 text-white relative overflow-hidden">
+  <div class="absolute inset-0 opacity-10"
+       style="background-image: radial-gradient(circle, white 1px, transparent 1px); background-size: 30px 30px;"></div>
+  <div class="max-w-3xl mx-auto text-center relative reveal">
+    <h2 class="text-4xl md:text-5xl font-extrabold mb-4">می‌خوای یه فنجان قهوه مهمونت کنیم؟</h2>
+    <p class="text-lg opacity-80 mb-8">همین حالا میزت رو رزرو کن و از تخفیف ۲۰٪ اولین سفارش بهره‌مند شو</p>
+    <button @click="showReserve = true"
+            class="bg-coffee-300 hover:bg-coffee-200 text-coffee-900 px-10 py-4 rounded-full font-extrabold text-lg transition hover:scale-105">
+      رزرو میز
+    </button>
+  </div>
+</section>
+<!-- ============ FOOTER ============ -->
+<footer id="contact" class="bg-coffee-900 text-coffee-100 py-16 px-6">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-12">
+    <div>
+      <div class="text-2xl font-extrabold text-coffee-300 mb-4">☕ کافه آرامش</div>
+      <p class="opacity-70 text-sm leading-relaxed">طعم واقعی قهوه، در فضایی گرم و دنج. منتظر شما هستیم.</p>
+    </div>
+    <div>
+      <h4 class="font-bold mb-4 text-coffee-300">تماس با ما</h4>
+      <ul class="space-y-2 text-sm opacity-80">
+        <li>📍 شیراز، خیابان مالی آباد، پلاک ۵۳</li>
+        <li>📞 ۰۹۱۷۵۴۷۲۳۰۰</li>
+        <li>✉️ info@arameshcafe.ir</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-bold mb-4 text-coffee-300">ساعات کاری</h4>
+      <ul class="space-y-2 text-sm opacity-80">
+        <li>شنبه تا پنجشنبه: ۸ صبح - ۱۱ شب</li>
+        <li>جمعه: ۱۰ صبح - ۱۲ شب</li>
+      </ul>
+    </div>
+  </div>
+  <div class="text-center text-xs opacity-50 mt-12 pt-8 border-t border-coffee-700 max-w-7xl mx-auto">
+    © ۱۴۰۵ کافه آرامش - تمامی حقوق محفوظ است
+  </div>
+</footer>
+<!-- ============ RESERVE MODAL ============ -->
+<div x-show="showReserve" x-transition.opacity
+     class="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-4"
+     @click.self="showReserve = false">
+  <div class="bg-white dark:bg-coffee-800 rounded-3xl p-8 max-w-md w-full shadow-2xl" x-transition>
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="text-2xl font-extrabold">رزرو میز</h3>
+      <button @click="showReserve = false" class="text-2xl hover:text-red-500">✕</button>
+    </div>
+    <form @submit.prevent="$dispatch('reserve', { name: $event.target.name.value, phone: $event.target.phone.value, date: $event.target.date.value, people: $event.target.people.value }); showReserve = false" class="space-y-4">
+      <input name="name" type="text" placeholder="نام و نام خانوادگی" required
+             class="w-full px-4 py-3 rounded-xl border border-coffee-200 dark:border-coffee-700 bg-transparent focus:outline-none focus:border-coffee-500">
+      <input name="phone" type="tel" placeholder="شماره تماس" required
+             class="w-full px-4 py-3 rounded-xl border border-coffee-200 dark:border-coffee-700 bg-transparent focus:outline-none focus:border-coffee-500">
+      <div class="grid grid-cols-2 gap-4">
+        <input name="date" type="date" required
+               class="w-full px-4 py-3 rounded-xl border border-coffee-200 dark:border-coffee-700 bg-transparent focus:outline-none focus:border-coffee-500">
+        <input name="people" type="number" min="1" max="10" placeholder="تعداد نفرات" required
+               class="w-full px-4 py-3 rounded-xl border border-coffee-200 dark:border-coffee-700 bg-transparent focus:outline-none focus:border-coffee-500">
+      </div>
+      <button type="submit"
+              class="w-full bg-coffee-500 hover:bg-coffee-600 text-white py-3.5 rounded-xl font-bold transition">
+        ثبت رزرو
+      </button>
+    </form>
+  </div>
+</div>
+<!-- ============ LIGHTBOX ============ -->
+<div x-show="lightbox" x-transition.opacity
+     class="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-4"
+     @click="lightbox = null">
+  <img :src="lightbox" class="max-w-full max-h-full rounded-2xl" @click.stop>
+  <button class="absolute top-6 left-6 text-white text-3xl hover:text-red-400" @click="lightbox = null">✕</button>
+</div>
+<!-- ============ SCRIPTS ============ -->
+<script src="js/main.js"></script>
+</body>
+</html>

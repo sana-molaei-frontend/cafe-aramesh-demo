@@ -1,0 +1,19 @@
+Cafe Arames h - Commercial Landing Page
+========================================
+This project uses the following open-source libraries:
+1. Tailwind CSS
+   License: MIT
+   https://github.com/tailwindlabs/tailwindcss
+2. GSAP (GreenSock Animation Platform)
+   License: GreenSock Standard License
+   Free for commercial use
+   https://gsap.com/licensing/
+3. Alpine.js
+   License: MIT
+   https://github.com/alpinejs/alpine
+4. Vazirmatn Font
+   License: SIL Open Font License 1.1
+   https://github.com/rastikerdar/vazirmatn
+Images:
+- Sample images from Unsplash (free for commercial use)
+- https://unsplash.com/license
